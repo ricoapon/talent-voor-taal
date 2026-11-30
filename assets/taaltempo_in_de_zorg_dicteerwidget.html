@@ -1,16 +1,16 @@
 <!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b63"><title>Taaltempo in de zorg – versie 4</title>
 <style>
 :root{--g:#70458b;--p:#f1eaf6;--ink:#30283a;--muted:#71677a;--line:#e1d8e8;--bg:#f8f5fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Arial,sans-serif}.wrap{max-width:900px;margin:auto;padding:24px 20px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 34px}h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0;color:var(--g)}.brand{font-size:15px;font-weight:bold;color:var(--g);white-space:nowrap}.sub{font-size:19px;color:var(--muted);margin:0 0 28px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 28px #173c3510}h2{font-size:25px;margin:0 0 18px}.levels,.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.topics{grid-template-columns:1fr}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 18px;font-weight:bold}.primary{background:var(--g);color:white}.secondary{background:var(--p);color:var(--g);border:1px solid #d9c9e5}.topic-btn{text-align:left;display:flex;justify-content:space-between;gap:12px;background:#fbf9fc;border:1px solid var(--line);color:var(--ink)}.topic-btn span:last-child{color:var(--g);font-size:14px}button:focus-visible{outline:3px solid #e6a23c;outline-offset:3px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.small-btn{padding:9px 13px;font-size:15px}.progress{height:7px;background:#eee7f2;border-radius:20px;overflow:hidden;margin-bottom:28px}.progress>div{height:100%;background:var(--g);width:0}.question{font-size:clamp(26px,5vw,36px);line-height:1.25;font-weight:bold;text-align:center;margin:24px auto 28px;max-width:700px}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.answer-area{margin:26px auto 0;max-width:700px}.transcript,.example{border-radius:14px;padding:16px 18px;margin-top:12px}.transcript{background:#f7f3f9;border:1px solid var(--line)}.example{background:var(--p);border:1px solid #d9c9e5}.answer-label{font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:bold;color:var(--muted);margin-bottom:5px}.answer-text{font-size:20px;font-weight:600}.answer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.bottom{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}.notice{color:#8a4d16;font-size:14px;text-align:center;margin-top:14px}@media(max-width:560px){.wrap{padding:16px 14px 36px}header{margin:6px 0 24px;align-items:flex-start}.brand{font-size:13px}.levels{grid-template-columns:1fr}.panel{border-radius:16px;padding:20px 16px}.topline{align-items:flex-start}.question{margin:20px auto}.bottom button{flex:1}.controls button{flex:1 1 140px}}
-
-#dictation-widget{display:block;width:100%;height:170px;border:0;visibility:hidden}
-#dictation-slot{max-width:700px;margin:16px auto 0}
+dutch-dictation{--dictation-accent:var(--g)}
+.controls{align-items:start}
+@media(max-width:560px){
+  .controls dutch-dictation{flex:1 1 140px;--dictation-button-width:100%}
+}
 </style></head><body><div class="wrap"><header><h1>Taaltempo in de zorg</h1><div class="brand">Talent voor Taal</div></header><p class="sub">Oefen met vragen op de werkvloer.</p>
 <section id="start" class="panel"><h2>Kies je niveau</h2><div class="levels"><button class="primary" id="basic">Basis</button><button class="secondary" id="advanced">Gevorderd</button></div></section>
 <section id="topics" class="panel hidden"><div class="topline"><h2>Kies een onderwerp</h2><button class="secondary small-btn" id="backStart">Terug</button></div><div class="topics" id="topicButtons"></div></section>
-<section id="exercise" class="panel hidden"><div class="topline"><button class="secondary small-btn" id="backTopics">Onderwerpen</button><button class="secondary small-btn" id="backHome">Startscherm</button></div><div class="progress"><div id="progressBar"></div></div><div style="display:flex;justify-content:flex-end"><button class="secondary small-btn" id="toggleQuestion">Vraagtekst verbergen</button></div><div class="question" id="question"></div><div id="responseHint" style="text-align:center;color:var(--g);font-weight:700;font-size:19px;margin:-12px auto 22px;min-height:29px"></div><div class="controls"><button class="secondary" id="hearQuestion">Luister naar de vraag</button></div>
-<div id="dictation-slot"></div>
-<div class="notice hidden" id="notice" role="status"></div>
-<div class="answer-area hidden" id="answerArea" tabindex="-1" role="region" aria-label="Antwoord en voorbeeld"><div class="transcript"><div class="answer-label">Jouw antwoord</div><div class="answer-text" id="transcript" aria-live="polite">—</div></div><div class="example"><div class="answer-label">Voorbeeldantwoord</div><div class="answer-text" id="example"></div><div class="answer-actions"><button class="secondary small-btn" id="playExample">Luister naar het voorbeeld</button></div></div></div><div class="bottom"><button class="secondary hidden" id="again">Opnieuw spreken</button><button class="primary hidden" id="next">Volgende vraag</button></div></section></div>
+<section id="exercise" class="panel hidden"><div class="topline"><button class="secondary small-btn" id="backTopics">Onderwerpen</button><button class="secondary small-btn" id="backHome">Startscherm</button></div><div class="progress"><div id="progressBar"></div></div><div style="display:flex;justify-content:flex-end"><button class="secondary small-btn" id="toggleQuestion">Vraagtekst verbergen</button></div><div class="question" id="question"></div><div id="responseHint" style="text-align:center;color:var(--g);font-weight:700;font-size:19px;margin:-12px auto 22px;min-height:29px"></div><div class="controls"><button class="secondary" id="hearQuestion">Luister naar de vraag</button></div><div class="answer-area hidden" id="answerArea"><div class="transcript"><div class="answer-label">Jouw antwoord</div><div class="answer-text" id="transcript" role="status">—</div><div class="answer-actions"><button class="secondary small-btn" id="playMine">Luister naar mijn opname</button></div></div><div class="example"><div class="answer-label">Voorbeeldantwoord</div><div class="answer-text" id="example"></div><div class="answer-actions"><button class="secondary small-btn" id="playExample">Luister naar het voorbeeld</button></div></div></div><div class="bottom"><button class="secondary hidden" id="again">Opnieuw spreken</button><button class="primary hidden" id="next">Volgende vraag</button></div><div class="notice hidden" id="notice" role="status"></div></section></div>
+<script type="module" id="dictation-module" src="https://dutchdictationwidget.ricoapon.nl/widget.js"></script>
 <script>
 // Per vraag: [vraag, niveau (1=A1, 2=A2), voorbeeldantwoorden, optionele vervolg-vraag]
 const T=[
@@ -25,145 +25,172 @@ const T=[
 {title:'Drinkt mevrouw wel genoeg?',items:[
 ['Drinkt mevrouw wel genoeg?',2,['Ja, mevrouw drinkt genoeg.','Nee, mevrouw drinkt niet genoeg.']],['Eet meneer wel genoeg?',2,['Ja, meneer eet genoeg.','Nee, meneer eet niet goed.']],['Gaat meneer naar de activiteit?',2,['Ja, meneer gaat naar de activiteit.','Nee, meneer gaat niet naar de activiteit.']],['Heeft mevrouw de maaltijd opgegeten?',2,['Ja, mevrouw heeft de maaltijd opgegeten.','Nee, mevrouw heeft de maaltijd niet opgegeten.'],['En de andere bewoners?',2,['De andere bewoners hebben de maaltijd opgegeten.','Nee, de andere bewoners hebben de maaltijd niet opgegeten.']]],['Heeft mevrouw nog pijn?',2,['Ja, mevrouw heeft nog pijn.','Nee, mevrouw heeft geen pijn.']],['Hoe gaat het op de afdeling?',2,['Het gaat goed op de afdeling.','Het gaat niet goed op de afdeling.']],['Vindt meneer de activiteit leuk?',2,['Ja, meneer vindt de activiteit leuk.','Nee, meneer vindt de activiteit niet leuk.']],['Is mevrouw al een beetje gewend?',2,['Ja, mevrouw is al een beetje gewend.','Nee, mevrouw is nog niet gewend.']],['Maakt mevrouw nog ruzie?',2,['Ja, mevrouw maakt nog ruzie.','Nee, mevrouw maakt geen ruzie.']]]}
 ];
-const $ = id => document.getElementById(id);
-let level = 1, queue = [], index = 0, current = null, showText = true;
-const widgetUrl = new URL('https://dutchdictationwidget.ricoapon.nl/embed.html');
-const dictationSlot = $('dictation-slot');
-let dictationFrame = null;
-let dictationLoadTimer = null;
+const $=id=>document.getElementById(id);
+let level=1,queue=[],index=0,current=null,showText=true;
+let dictation=null,dictationModuleFailed=false;
+let capture=null,audioUrl=null,playback=null;
 
-function showNotice(message) {
-  $('notice').textContent = message;
-  $('notice').classList.toggle('hidden', !message);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(which){
+  if(which!=='exercise'){
+    const previousDictation=dictation;
+    dictation=null;
+    previousDictation?.remove();
+    clearPlayback();
+    window.speechSynthesis?.cancel();
+  }
+  ['start','topics','exercise'].forEach(id=>$(id).classList.toggle('hidden',id!==which));
+  if(which==='exercise'&&!dictation)mountDictation();
 }
 
-function showDictation() {
-  const parentOrigin = window.origin;
-  if (!window.isSecureContext || !['https:', 'http:'].includes(location.protocol) ||
-      parentOrigin === 'null' || parentOrigin !== location.origin) {
-    showNotice('Open deze oefening via een website met HTTPS of via localhost om te dicteren.');
-    return;
-  }
-
-  if (!dictationFrame) {
-    widgetUrl.searchParams.set('parentOrigin', parentOrigin);
-    dictationFrame = document.createElement('iframe');
-    dictationFrame.id = 'dictation-widget';
-    dictationFrame.title = 'Nederlandse dicteerknop';
-    dictationFrame.allow = 'microphone';
-    dictationFrame.src = widgetUrl.href;
-    showNotice('Dicteerknop laden…');
-    dictationLoadTimer = setTimeout(() => {
-      removeDictation();
-      showNotice('De dicteerknop kon niet worden geladen. Vernieuw de pagina en probeer opnieuw.');
-    }, 15000);
-    dictationSlot.append(dictationFrame);
-  }
-  dictationSlot.classList.remove('hidden');
-}
-
-function removeDictation() {
-  clearTimeout(dictationLoadTimer);
-  dictationLoadTimer = null;
-  dictationFrame?.remove();
-  dictationFrame = null;
-}
-
-function leaveExercise(destination) {
-  removeDictation();
-  show(destination);
-}
-
-window.addEventListener('message', event => {
-  if (!dictationFrame || event.origin !== widgetUrl.origin ||
-      event.source !== dictationFrame.contentWindow) return;
-
-  const message = event.data;
-  if (!message || typeof message !== 'object') return;
-
-  if (message.type === 'dutch-dictation-widget:resize' && Number.isFinite(message.height) && message.height > 0) {
-    dictationFrame.style.height = Math.max(52, Math.min(500, Math.ceil(message.height))) + 'px';
-    if (dictationLoadTimer !== null) {
-      clearTimeout(dictationLoadTimer);
-      dictationLoadTimer = null;
-      dictationFrame.style.visibility = 'visible';
-      showNotice('');
-    }
-    return;
-  }
-
-  if (dictationLoadTimer !== null || dictationSlot.classList.contains('hidden')) return;
-
-  if (message.type === 'dutch-dictation-widget:state' &&
-      ['microphone', 'recording', 'transcribing', 'ready'].includes(message.state)) {
-    showNotice('');
-  }
-
-  if (message.type === 'dutch-dictation-widget:error' && typeof message.message === 'string') {
-    showNotice(message.message);
-  }
-
-  if (message.type === 'dutch-dictation-widget:result' && typeof message.text === 'string') {
-    showNotice('');
-    dictationSlot.classList.add('hidden');
-    $('transcript').textContent = message.text.trim() || 'Geen tekst herkend.';
-    $('example').textContent = current.selectedAnswer;
-    $('answerArea').classList.remove('hidden');
-    $('again').classList.remove('hidden');
-    $('next').classList.remove('hidden');
-    $('answerArea').focus();
-  }
-});
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function show(which){['start','topics','exercise'].forEach(x=>$(x).classList.toggle('hidden',x!==which))}
 function chooseLevel(n){level=n;$('topicButtons').innerHTML='';T.forEach((t,i)=>{let b=document.createElement('button');b.className='topic-btn';b.innerHTML=`<span>${t.title}</span><span>Start →</span>`;b.onclick=()=>startTopic(i);$('topicButtons').appendChild(b)});let all=document.createElement('button');all.className='topic-btn';all.innerHTML='<span>Alle onderwerpen door elkaar</span><span>Start →</span>';all.onclick=()=>startTopic(-1);$('topicButtons').appendChild(all);show('topics')}
 function startTopic(topic){let ids=topic<0?T.map((_,i)=>i):[topic];let groups=[];ids.forEach(ti=>T[ti].items.forEach(item=>{if(item[1]<=level){let group=[{q:item[0],answers:item[2]}];if(item[3]&&item[3][1]<=level&&Math.random()<.4)group.push({q:item[3][0],answers:item[3][2]});groups.push(group)}}));shuffle(groups);queue=groups.flat();index=0;show('exercise');loadQuestion()}
-function loadQuestion() {
-  if (index >= queue.length) {
-    index = 0;
-    shuffle(queue);
-  }
-  current = queue[index];
-  current.selectedAnswer = current.answers[Math.floor(Math.random() * current.answers.length)];
-  const lead = current.selectedAnswer.trim().toLowerCase();
-  $('responseHint').textContent = lead.startsWith('ja') ? 'Antwoord met Ja' :
-    lead.startsWith('nee') ? 'Antwoord met Nee' : '';
-  $('question').textContent = current.q;
-  $('question').classList.toggle('hidden', !showText);
-  $('toggleQuestion').textContent = showText ? 'Vraagtekst verbergen' : 'Vraagtekst tonen';
-  $('progressBar').style.width = ((index + 1) / queue.length * 100) + '%';
+
+function loadQuestion(){
+  if(index>=queue.length){index=0;shuffle(queue)}
+  current=queue[index];
+  current.selectedAnswer=current.answers[Math.floor(Math.random()*current.answers.length)];
+  const lead=current.selectedAnswer.trim().toLowerCase();
+  $('responseHint').textContent=lead.startsWith('ja')?'Antwoord met Ja':lead.startsWith('nee')?'Antwoord met Nee':'';
+  $('question').textContent=current.q;
+  $('question').classList.toggle('hidden',!showText);
+  $('toggleQuestion').textContent=showText?'Vraagtekst verbergen':'Vraagtekst tonen';
+  $('progressBar').style.width=((index+1)/queue.length*100)+'%';
   resetAnswer();
 }
 
-function resetAnswer() {
-  $('answerArea').classList.add('hidden');
-  $('again').classList.add('hidden');
-  $('next').classList.add('hidden');
-  $('transcript').textContent = '—';
-  $('example').textContent = '';
-  showNotice('');
-  showDictation();
+function resetAnswer(){
+  clearPlayback();
+  window.speechSynthesis?.cancel();
+  for(const id of ['answerArea','again','next','notice'])$(id).classList.add('hidden');
+  $('transcript').textContent='—';
+  $('example').textContent='';
+  if(dictationModuleFailed)showDictationLoadError();
+  else dictation.classList.remove('hidden');
+}
+
+function mountDictation(){
+  const widget=document.createElement('dutch-dictation');
+  dictation=widget;
+  widget.addEventListener('dictation-result',event=>{
+    if(widget!==dictation||widget.classList.contains('hidden'))return;
+    stopPlaybackRecording();
+    $('answerArea').classList.remove('hidden');
+    $('transcript').textContent=event.detail.text || 'Geen tekst herkend.';
+    $('example').textContent=current.selectedAnswer;
+    $('again').classList.remove('hidden');
+    $('next').classList.remove('hidden');
+    widget.classList.add('hidden');
+    $('next').focus();
+  });
+  widget.addEventListener('dictation-state',event=>{
+    if(widget!==dictation||widget.classList.contains('hidden'))return;
+    if(event.detail.state==='recording'){
+      window.speechSynthesis?.cancel();
+      startPlaybackRecording();
+    }else if(event.detail.previous==='recording'){
+      stopPlaybackRecording();
+    }
+  });
+  widget.addEventListener('dictation-error',()=>{
+    if(widget===dictation)clearPlayback();
+  });
+  $('hearQuestion').after(widget);
+}
+
+function showDictationLoadError(){
+  dictation.classList.add('hidden');
+  $('notice').textContent='Dicteren kon niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.';
+  $('notice').classList.remove('hidden');
+}
+
+// The widget handles recognition. MediaRecorder keeps a local copy for playback.
+async function startPlaybackRecording(){
+  clearPlayback();
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return;
+  const attempt={stopped:false,stream:null,recorder:null};
+  capture=attempt;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(capture!==attempt||attempt.stopped){
+      stream.getTracks().forEach(track=>track.stop());
+      return;
+    }
+    attempt.stream=stream;
+    const recorder=new MediaRecorder(stream);
+    const chunks=[];
+    attempt.recorder=recorder;
+    recorder.ondataavailable=event=>{
+      if(event.data.size)chunks.push(event.data);
+    };
+    recorder.onstop=()=>{
+      releasePlaybackStream(attempt);
+      if(capture!==attempt||!chunks.length)return;
+      audioUrl=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}));
+      $('playMine').disabled=false;
+    };
+    recorder.onerror=()=>{
+      if(capture===attempt)clearPlayback();
+    };
+    recorder.start();
+  }catch{
+    if(capture===attempt)clearPlayback();
+  }
+}
+
+function releasePlaybackStream(attempt){
+  attempt.stream?.getTracks().forEach(track=>track.stop());
+  attempt.stream=null;
+}
+
+function stopPlaybackRecording(){
+  if(!capture||capture.stopped)return;
+  capture.stopped=true;
+  if(capture.recorder?.state==='recording')capture.recorder.stop();
+  releasePlaybackStream(capture);
+}
+
+function clearPlayback(){
+  stopPlaybackRecording();
+  capture=null;
+  playback?.pause();
+  playback=null;
+  if(audioUrl)URL.revokeObjectURL(audioUrl);
+  audioUrl=null;
+  $('playMine').disabled=true;
 }
 
 function say(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';u.rate=.88;speechSynthesis.speak(u)}
-$('basic').onclick = () => chooseLevel(1);
-$('advanced').onclick = () => chooseLevel(2);
-$('backStart').onclick = () => show('start');
-$('backTopics').onclick = () => leaveExercise('topics');
-$('backHome').onclick = () => leaveExercise('start');
-$('toggleQuestion').onclick = () => {
-  showText = !showText;
-  $('question').classList.toggle('hidden', !showText);
-  $('toggleQuestion').textContent = showText ? 'Vraagtekst verbergen' : 'Vraagtekst tonen';
+$('dictation-module').addEventListener('error',()=>{
+  dictationModuleFailed=true;
+  if(dictation)showDictationLoadError();
+});
+$('basic').onclick=()=>chooseLevel(1);
+$('advanced').onclick=()=>chooseLevel(2);
+$('backStart').onclick=()=>show('start');
+$('backTopics').onclick=()=>show('topics');
+$('backHome').onclick=()=>show('start');
+$('toggleQuestion').onclick=()=>{
+  showText=!showText;
+  $('question').classList.toggle('hidden',!showText);
+  $('toggleQuestion').textContent=showText?'Vraagtekst verbergen':'Vraagtekst tonen';
 };
-$('hearQuestion').onclick = () => say(current.q);
-$('again').onclick = () => {
+$('hearQuestion').onclick=()=>say(current.q);
+$('again').onclick=()=>{
   resetAnswer();
-  (dictationFrame || $('hearQuestion')).focus();
+  $('hearQuestion').focus();
 };
-$('next').onclick = () => {
+$('next').onclick=()=>{
   index++;
   loadQuestion();
   $('hearQuestion').focus();
 };
-$('playExample').onclick = () => say($('example').textContent);
+$('playMine').onclick=()=>{
+  if(!audioUrl)return;
+  window.speechSynthesis?.cancel();
+  playback?.pause();
+  playback=new Audio(audioUrl);
+  playback.play().catch(()=>{});
+};
+$('playExample').onclick=()=>say($('example').textContent);
 </script></body></html>
