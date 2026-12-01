@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iemand is overleden – wat zeg ik dan?</title>
+<style>
+:root{--ink:#243447;--muted:#5d6b78;--bg:#f7f5f7;--paper:#fff;--teal:#7E287E;--teal2:#F6EFF6;--gold:#f0c66b;--line:#dce4e7;--red:#a33b3b;--green:#26734d}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#7E287E;color:white;padding:30px 20px 26px} .wrap{max-width:1050px;margin:auto;padding:0 18px}
+header h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px} header p{max-width:760px;margin:0;color:#F6EFF6}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(18px,calc((100vw - 1050px)/2))}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:24px;font-weight:650;cursor:pointer}
+nav button.active,nav button:hover{background:var(--teal);color:white;border-color:var(--teal)}
+main{max-width:1050px;margin:28px auto;padding:0 18px 60px}.section{display:none}.section.active{display:block}
+h2{font-size:1.8rem;margin:0 0 6px} h3{font-size:1.2rem;margin:24px 0 8px} p.intro{color:var(--muted);margin-top:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 3px 12px #1a35400a}
+.callout{background:var(--teal2);border-left:4px solid var(--teal);padding:13px 16px;border-radius:8px;margin:16px 0}
+button,.btn{font:inherit}.action{background:var(--teal);color:white;border:0;border-radius:9px;padding:10px 16px;font-weight:650;cursor:pointer}.action.secondary{background:#eee7ee;color:var(--ink)}.action:disabled{opacity:.45;cursor:not-allowed}
+select,input{font:inherit;padding:9px;border:1px solid #b8c7cc;border-radius:8px;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.word{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:white}
+.word strong{color:var(--teal)} .feedback{margin-top:12px;padding:12px;border-radius:9px;background:#f6eff6}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+.options{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.options label{border:1px solid var(--line);padding:8px 12px;border-radius:9px;cursor:pointer}.options input{margin-right:6px}
+.textlevel{max-width:820px}.reading{font-size:1.03rem}.reading p{margin:0 0 12px}
+.drop-list{display:grid;gap:8px;margin:14px 0}.dragitem{background:#fcf9fc;border:1px solid #b9c9cc;border-radius:9px;padding:11px;cursor:grab;display:flex;align-items:center;gap:10px}.dragitem.dragging{opacity:.4}.dragitem.over{border:2px dashed var(--teal);background:var(--teal2)}.handle{font-size:1.2rem;color:var(--muted)}
+.scenario{background:#fcf9fc;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.scenario button.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #c8d5d8;background:white;border-radius:9px;cursor:pointer}.scenario button.choice:hover{border-color:var(--teal);background:var(--teal2)}
+.result{padding:13px;border-radius:9px;background:#edf5ef;margin-top:12px}.muted{color:var(--muted);font-size:.94rem}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:600px){.card{padding:15px}nav{padding-left:12px}header{padding:24px 14px}}
+.brand{text-align:right;font-size:.95rem;margin-bottom:12px;color:white}.listenrow{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.listenrow span{flex:1}.listenrow button{flex-shrink:0}@media(max-width:480px){.listenrow{gap:8px}.listenrow button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Talent voor Taal</div>
+<h1>Iemand is overleden. Wat zeg ik dan?</h1>
+<p>Lees en oefen met woorden en leer wat je zegt in deze situatie.</p>
+</div></header>
+<nav aria-label="Hoofdonderdelen">
+<button class="active" data-tab="lezen">1. Lezen</button>
+<button data-tab="woorden">2. Woordenschat</button>
+<button data-tab="beslisboom">3. Wat zeg je?</button>
+<button data-tab="praktijk">4. In de praktijk</button>
+</nav>
+<main>
+<section id="woorden" class="section">
+<h2>2. Woordenschat</h2><p class="intro">Leer de woorden kennen en oefen hoe je ze gebruikt.</p>
+<div class="card">
+<h3>Oefening 1 – Wat betekent het?</h3><p>Kies bij ieder woord de juiste betekenis.</p>
+<div id="matchWords"></div><button class="action" onclick="checkMatching()">Controleer</button><div id="matchFeedback" aria-live="polite"></div>
+</div>
+<div class="card">
+<h3>Oefening 2 – Vul het juiste woord in</h3><p>Kies een woord dat goed in de zin past.</p>
+<div id="fillWords"></div><button class="action" onclick="checkFill()">Controleer</button><div id="fillFeedback" aria-live="polite"></div>
+</div>
+
+</section>
+
+<section id="lezen" class="section active">
+<h2>1. Lezen</h2><p class="intro">Lees eerst de tekst op jouw niveau. Maak daarna de oefeningen.</p>
+<div class="card textlevel">
+<label for="level"><strong>Kies je leesniveau:</strong></label>
+<select id="level" onchange="showReading()"><option value="a2">A2 – korte tekst</option><option value="b1">B1 – uitgebreidere tekst</option></select>
+<div id="readingText" class="reading" style="margin-top:18px"></div>
+</div>
+<div class="card">
+<h3>Oefening 1 – Zet de gebeurtenissen in de goede volgorde</h3>
+<p class="muted">Sleep de gebeurtenissen naar de juiste plek. Je kunt ook de pijltjes gebruiken.</p>
+<div id="orderExercise" class="drop-list"></div><button class="action" onclick="checkOrder()">Controleer volgorde</button><div id="orderFeedback" aria-live="polite"></div>
+</div>
+<div class="card">
+<h3>Oefening 2 – Waar of niet waar?</h3><div id="trueFalse"></div><button class="action" onclick="checkTF()">Controleer</button><div id="tfFeedback" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="beslisboom" class="section">
+<h2>3. Wat zeg je?</h2>
+<p class="intro">Kies de situatie die je meemaakt. Je krijgt voorbeeldzinnen die je kunt gebruiken. Je kunt de zinnen aanpassen aan de persoon en de situatie.</p>
+<div class="card">
+<div id="treeStart" class="scenario">
+<h3>Met wie praat je?</h3>
+<button class="choice" onclick="showTree('bewoner')">Ik neem afscheid van een bewoner die binnenkort gaat overlijden.</button>
+<button class="choice" onclick="showTree('familie')">Een familielid komt vertellen dat de bewoner is overleden.</button>
+<button class="choice" onclick="showTree('later')">De familie komt later spullen van de bewoner ophalen.</button>
+<button class="choice" onclick="showTree('emotie')">Een familielid wordt emotioneel of begint te huilen.</button>
+<button class="choice" onclick="showTree('collega')">Ik wil met een collega praten over een bewoner die is overleden.</button>
+</div><div id="treeResult"></div>
+</div>
+<div class="callout"><strong>Tip:</strong> Je hoeft niet altijd veel te zeggen. Een rustige houding, luisteren en oprechte aandacht zijn ook belangrijk. Gebruik alleen een persoonlijke herinnering als die echt bij jou past.</div>
+</section>
+
+<section id="praktijk" class="section">
+<h2>4. In de praktijk</h2>
+<div class="card"><h3>Oefening 1 – Herhaal de zinnen</h3><p>Klik op Luisteren om de zin te horen. Herhaal de zin hardop.</p><div id="listenSentences"></div><p id="speechStatus" role="status" class="muted"></p></div>
+<div class="card"><h3>Oefening 2 – Wat zeg je?</h3><p>Lees de situatie. Kies een reactie. Je krijgt feedback en een voorbeeld van wat je kunt zeggen.</p><div id="practice"></div><div id="practiceFeedback" aria-live="polite"></div><button class="action secondary" id="nextPractice" onclick="nextPractice()" style="display:none">Volgende situatie</button></div>
+</section>
+</main>
+<footer>Oefenmateriaal voor zorgmedewerkers – Iemand is overleden. Wat zeg ik dan?</footer>
+
+<script>
+const vocab=[
+ {w:"de overledene",d:"de persoon die is gestorven"},
+ {w:"afscheid nemen",d:"laten merken dat je iemand voor het laatst gedag zegt"},
+ {w:"condoleren",d:"tegen iemand zeggen dat je meeleeft na een overlijden"},
+ {w:"opgebaard",d:"de overledene ligt klaar zodat mensen afscheid kunnen nemen"},
+ {w:"de uitvaart",d:"het afscheid en de bijeenkomst na een overlijden"},
+ {w:"de begraafplaats",d:"de plek waar mensen begraven worden"},
+ {w:"het crematorium",d:"de plek waar een crematie plaatsvindt"},
+ {w:"de rouwkaart",d:"een kaart om mensen over het overlijden te informeren"},
+ {w:"de kist",d:"een houten of andere gesloten kist waarin iemand wordt begraven of gecremeerd"},
+ {w:"de uitvaartverzorger",d:"iemand die helpt bij het regelen van de uitvaart"}
+];
+const fill=[
+ {q:"Na het overlijden komen familie en vrienden samen om ______ te nemen.",a:"afscheid",opts:["afscheid","condoleance","muziek"]},
+ {q:"Je zegt tegen de familie: 'Gecondoleerd met uw ______.'",a:"verlies",opts:["verlies","ceremonie","kist"]},
+ {q:"De overledene ligt soms thuis of in een uitvaartcentrum ______.",a:"opgebaard",opts:["opgebaard","verstrooid","gecondoleerd"]},
+ {q:"De familie kan de as bewaren in een ______.",a:"urn",opts:["rouwkaart","urn","graf"]},
+ {q:"Bij een ______ wordt de kist in een graf geplaatst.",a:"begrafenis",opts:["crematie","begrafenis","ceremonie"]}
+];
+const phraseChoices=[
+ {q:"De dochter van een bewoner vertelt dat haar moeder is overleden. Wat zeg je?",opts:["Wat jammer, dat is vervelend.","Gecondoleerd met het verlies van uw moeder. Ik heb goede herinneringen aan haar.","Het was haar tijd."],correct:1,why:"Je condoleert de dochter en kunt een persoonlijke, oprechte herinnering toevoegen."},
+ {q:"Je neemt afscheid van een bewoner. Wat kun je zeggen?",opts:["Ik heb altijd met plezier voor u gezorgd.","Fijne dag nog.","Ik weet precies hoe u zich voelt."],correct:0,why:"Deze zin is persoonlijk en laat waardering zien."}
+];
+function renderMatching(){
+ let html=""; vocab.slice(0,6).forEach((v,i)=>{let opts=[v.d,...vocab.filter(x=>x.d!==v.d).map(x=>x.d)].sort(()=>Math.random()-.5);html+=`<div class="word"><strong>${v.w}</strong><select id="m${i}"><option value="">Kies de betekenis</option>${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}</select></div>`});document.getElementById("matchWords").innerHTML=html;
+}
+function checkMatching(){let n=0;vocab.slice(0,6).forEach((v,i)=>{if(document.getElementById("m"+i).value===v.d)n++});document.getElementById("matchFeedback").innerHTML=`<div class="feedback">Je hebt <strong>${n} van de 6</strong> antwoorden goed.</div>`}
+function renderFill(){document.getElementById("fillWords").innerHTML=fill.map((x,i)=>`<div class="question">${i+1}. ${x.q}<select id="f${i}"><option value="">Kies een woord</option>${x.opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`).join("")}
+function checkFill(){let n=0;fill.forEach((x,i)=>{if(document.getElementById("f"+i).value===x.a)n++});document.getElementById("fillFeedback").innerHTML=`<div class="feedback">Je hebt <strong>${n} van de ${fill.length}</strong> antwoorden goed.</div>`}
+let phraseIndex=0;
+function renderPhrase(){let x=phraseChoices[phraseIndex%phraseChoices.length];document.getElementById("wordPhrase").innerHTML=`<strong>${x.q}</strong>${x.opts.map((o,i)=>`<button class="choice" onclick="phraseAnswer(${i})">${o}</button>`).join("")}<div id="phraseFb"></div>`}
+function phraseAnswer(i){let x=phraseChoices[phraseIndex%phraseChoices.length];document.getElementById("phraseFb").innerHTML=`<div class="feedback">${i===x.correct?'<span class="good">Goed gekozen.</span>':'<span class="bad">Deze zin past minder goed.</span>'} ${x.why}</div>`;phraseIndex++}
+const texts={
+ a2:{html:`<h3>Een uitvaart in Nederland</h3><p>Als iemand is overleden, organiseert de familie een uitvaart. Familie en vrienden komen dan samen om afscheid te nemen. Vaak is er een bijeenkomst met familie, vrienden en andere mensen die de overledene kenden.</p><p>Tijdens de ceremonie vertellen mensen mooie verhalen over de overledene. Soms houden familieleden of vrienden een korte toespraak. Ook is er muziek. Mensen kunnen zelf kiezen welke muziek ze willen laten horen.</p><p>Na de ceremonie volgt de begrafenis of de crematie. Bij een begrafenis wordt de overledene in een kist begraven op een begraafplaats. Bij een crematie wordt de kist verbrand. Dat gebeurt in een crematorium. Familie en vrienden kunnen daarna de familie condoleren. Ze zeggen bijvoorbeeld: 'Gecondoleerd met uw verlies.'</p>`,
+ order:["De familie neemt contact op met een uitvaartverzorger.","Er is een uitvaart met een ceremonie.","De kist wordt begraven of verbrand.","Familie en vrienden condoleren de familie."],
+ tf:[["Tijdens de ceremonie vertellen mensen soms verhalen over de overledene.",true],["Bij een crematie wordt de kist begraven op een begraafplaats.",false],["Na de ceremonie volgt de begrafenis of de crematie.",true]]},
+ b1:{html:`<h3>Een uitvaart in Nederland</h3><p>Als iemand is overleden, organiseert de familie een uitvaart. De familie neemt hiervoor contact op met een begrafenisondernemer. De begrafenisondernemer helpt bij het regelen van de uitvaart, zoals het kiezen van een kist, de locatie en de datum.</p><p>Voor de uitvaart wordt de overledene vaak eerst opgebaard. Dit betekent dat de overledene in een kist ligt, zodat familie en vrienden nog afscheid kunnen nemen. Soms gebeurt dit thuis, maar meestal in een uitvaartcentrum.</p><p>Tijdens het afscheid komen familie, vrienden en andere bekenden samen. Dit noemen we ook wel de ceremonie. Mensen vertellen herinneringen, houden een toespraak en luisteren vaak naar muziek die de overledene mooi vond.</p><p>Na de ceremonie volgt de begrafenis of de crematie. Bij een begrafenis wordt de kist in een graf geplaatst. Bij een crematie wordt de overledene gecremeerd. De familie krijgt een paar weken later de as in een urn. De familie kan de as bewaren of laten verstrooien, bijvoorbeeld op een speciale plek.</p><p>Na de uitvaart kunnen de aanwezigen de familie condoleren. Ze spreken hun medeleven uit, bijvoorbeeld met de woorden: 'Gecondoleerd met uw verlies.'</p>`,
+ order:["De familie neemt contact op met een uitvaartverzorger.","De overledene wordt opgebaard.","Er is een uitvaart met een ceremonie.","De kist wordt begraven of verbrand.","Familie en vrienden condoleren de familie."],
+ tf:[["De begrafenisondernemer helpt bij het regelen van de uitvaart.",true],["De overledene wordt altijd thuis opgebaard.",false],["Na een crematie krijgt de familie de as in een urn.",true],["Bij een begrafenis wordt de kist verbrand.",false]]}
+};
+let currentOrder=[];
+function showReading(){let l=document.getElementById("level").value,t=texts[l];document.getElementById("readingText").innerHTML=t.html;currentOrder=t.order.map((x,i)=>({text:x,correct:i}));currentOrder.sort(()=>Math.random()-.5);renderOrder();document.getElementById("trueFalse").innerHTML=t.tf.map((q,i)=>`<div class="question"><strong>${i+1}. ${q[0]}</strong><div class="options"><label><input type="radio" name="tf${i}" value="true">Waar</label><label><input type="radio" name="tf${i}" value="false">Niet waar</label></div></div>`).join("");document.getElementById("orderFeedback").innerHTML="";document.getElementById("tfFeedback").innerHTML=""}
+function renderOrder(){document.getElementById("orderExercise").innerHTML=currentOrder.map((x,i)=>`<div class="dragitem" draggable="true" data-index="${i}" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="dropItem(event)" ondragend="dragEnd(event)"><span class="handle">☷</span><span>${x.text}</span><span style="margin-left:auto"><button class="action secondary" onclick="moveItem(${i},-1);event.stopPropagation()" aria-label="Omhoog">↑</button> <button class="action secondary" onclick="moveItem(${i},1);event.stopPropagation()" aria-label="Omlaag">↓</button></span></div>`).join("")}
+let dragFrom=null;
+function dragStart(e){dragFrom=+e.currentTarget.dataset.index;e.dataTransfer.effectAllowed="move"}
+function dragOver(e){e.preventDefault();e.currentTarget.classList.add("over")}
+function dragEnd(e){document.querySelectorAll(".dragitem").forEach(x=>x.classList.remove("over","dragging"))}
+function dropItem(e){e.preventDefault();let to=+e.currentTarget.dataset.index;if(dragFrom===null||to===dragFrom)return;let a=currentOrder.splice(dragFrom,1)[0];currentOrder.splice(to,0,a);renderOrder();dragFrom=null}
+function moveItem(i,d){let j=i+d;if(j<0||j>=currentOrder.length)return;[currentOrder[i],currentOrder[j]]=[currentOrder[j],currentOrder[i]];renderOrder()}
+function checkOrder(){let n=currentOrder.filter((x,i)=>x.correct===i).length;document.getElementById("orderFeedback").innerHTML=`<div class="feedback">Je hebt <strong>${n} van de ${currentOrder.length}</strong> gebeurtenissen op de juiste plek gezet.${n===currentOrder.length?' <span class="good">Helemaal goed!</span>':' Kijk nog eens naar de volgorde in de tekst.'}</div>`}
+function checkTF(){let t=texts[document.getElementById("level").value],n=0,answered=0;let details=t.tf.map((q,i)=>{let a=document.querySelector(`input[name="tf${i}"]:checked`);if(!a)return `${i+1}: nog niet ingevuld`;answered++;let ok=(a.value==="true")===q[1];if(ok)n++;return `${i+1}: ${ok?'<span class="good">goed</span>':`<span class="bad">niet goed</span> – ${q[1]?'Waar':'Niet waar'}`}`});document.getElementById("tfFeedback").innerHTML=`<div class="feedback">Je hebt <strong>${n} van de ${t.tf.length}</strong> goed (${answered} ingevuld).<br>${details.join("<br>")}</div>`}
+const tree={
+ bewoner:{title:"Je neemt afscheid van een bewoner",intro:"Je weet dat de bewoner binnenkort zal overlijden. Misschien zie je de bewoner voor het laatst.",lines:["Ik kom afscheid nemen. Ik weet niet zo goed wat ik moet zeggen.","Ik bewaar goede herinneringen aan u.","Ik heb altijd met plezier voor u gezorgd.","Ik vond het altijd fijn om met u te praten.","Kan ik nog iets voor u doen?","Ik wens u sterkte."]},
+ familie:{title:"Een familielid vertelt over het overlijden",intro:"Je condoleert de familie. Je kunt daarna iets persoonlijks zeggen.",lines:["Gecondoleerd met uw moeder / vader / oma / opa.","Gecondoleerd met het verlies.","Ik heb heel goede herinneringen aan uw …","Ze / Hij was heel aardig. Ze vroeg altijd hoe het met ons ging.","Ik had een goede band met uw moeder / vader.","Ik vond het fijn om uw moeder / vader te verzorgen.","Ik leef met u mee. Veel sterkte."]},
+ later:{title:"De familie komt spullen ophalen",intro:"Neem rustig de tijd en laat merken dat je aandacht hebt voor de familie.",lines:["Gecondoleerd met het verlies.","Ik heb goede herinneringen aan uw …","Als u nog vragen heeft of ik kan iets voor u doen, dan weet u ons te vinden hè?","Is er iets wat ik voor u kan doen?"]},
+ emotie:{title:"Een familielid begint te huilen",intro:"Geef ruimte aan emoties. Je hoeft het verdriet niet op te lossen. Je kunt rustig vragen wat je kunt betekenen.",lines:["Ik leef met u mee. Veel sterkte.","Hoe gaat het nu met u?","Is er iets wat ik voor u kan doen?","Als u nog vragen heeft of ik kan iets voor u doen, dan weet u ons te vinden hè?"]},
+ herinnering:{title:"De familie vertelt een mooie herinnering",intro:"Luister en toon belangstelling. Je kunt ook een eigen herinnering delen als die echt bij jou past.",lines:["Ik heb heel goede herinneringen aan uw …","Ze / Hij was heel aardig.","Ik vond het fijn om uw moeder / vader te verzorgen.","Ik had een goede band met uw moeder / vader."]},
+ collega:{title:"Je praat met een collega",intro:"In de zorg kun je informeel praten aan de koffietafel, tijdens de overdracht of in de pauze.",lines:["Ik vond het heftig om te horen dat … is overleden.","Ik had een goede band met … Het doet mij wel wat. Hoe is dat voor jou?","We hebben gedaan wat we konden voor …, ik vond het wel moeilijk."]}
+};
+function showTree(k){let x=tree[k];document.getElementById("treeResult").innerHTML=`<div class="scenario"><h3>${x.title}</h3><p>${x.intro}</p><strong>Voorbeeldzinnen:</strong><ul>${x.lines.map(s=>`<li>${s}</li>`).join("")}</ul><button class="action secondary" onclick="resetTree()">Kies een andere situatie</button></div>`;document.getElementById("treeStart").style.display="none"}
+function resetTree(){document.getElementById("treeStart").style.display="block";document.getElementById("treeResult").innerHTML=""}
+const practices=[
+ {s:"De dochter van mevrouw De Vries komt binnen. Haar moeder is gisteren overleden. Ze heeft tranen in haar ogen. Wat zeg je?",o:["Wat jammer. Dat is vervelend.","Gecondoleerd met het overlijden van uw moeder. Ik heb goede herinneringen aan haar.","Het was haar tijd."],c:1,f:"Je condoleert haar en kunt een persoonlijke herinnering toevoegen. 'Wat jammer' en 'Het was haar tijd' zijn geen passende reacties uit het lesmateriaal."},
+ {s:"Je weet dat een bewoner binnenkort zal overlijden. Je gaat afscheid nemen. Wat zeg je?",o:["Fijne dag nog.","Ik weet hoe u zich voelt.","Ik heb altijd met plezier voor u gezorgd. Kan ik nog iets voor u doen?"],c:2,f:"Je kunt eerlijk en persoonlijk zijn. Je hoeft niet precies te weten wat je moet zeggen."},
+ {s:"Een familielid begint onverwacht te huilen. Wat zeg je?",o:["Ik leef met u mee. Veel sterkte. Is er iets wat ik voor u kan doen?","Ik weet hoe u zich voelt.","U hoeft niet te huilen."],c:0,f:"Je toont medeleven en vraagt of je iets kunt doen. Zeg liever niet dat je precies weet hoe iemand zich voelt."},
+ {s:"De familie vertelt een mooie herinnering aan de bewoner. Wat zeg je?",o:["Wat vervelend.","Ik vond het fijn om uw moeder te verzorgen. Ik heb ook goede herinneringen aan haar.","Het was haar tijd."],c:1,f:"Je sluit aan bij de herinnering en deelt eventueel iets persoonlijks."},
+ {s:"Je hebt koffiepauze en wilt met een collega praten over een bewoner die kortgeleden is overleden. Wat zeg je?",o:["Ik vond het heftig om te horen dat meneer … is overleden. Hoe is dat voor jou?","Fijne dag nog.","We moeten het er niet over hebben."],c:0,f:"Een open gespreksstarter nodigt je collega uit om te vertellen hoe het voor hem of haar is."},
+ {s:"Een familielid vraagt of je nog iets voor hem of haar kunt doen. Welke reactie past?",o:["Dat weet ik niet.","Als u nog vragen heeft of ik kan iets voor u doen, dan weet u ons te vinden hè?","Het was haar tijd."],c:1,f:"Je laat weten dat de familie bij jou of het team terechtkan."}
+];
+let pIndex=0;
+function renderPractice(){let x=practices[pIndex];document.getElementById("practice").innerHTML=`<p class="muted">Situatie ${pIndex+1} van ${practices.length}</p><div class="scenario"><strong>${x.s}</strong>${x.o.map((o,i)=>`<button class="choice" onclick="answerPractice(${i})">${o}</button>`).join("")}</div>`;document.getElementById("practiceFeedback").innerHTML="";document.getElementById("nextPractice").style.display="none"}
+function answerPractice(i){let x=practices[pIndex];document.querySelectorAll("#practice .choice").forEach(b=>b.disabled=true);document.getElementById("practiceFeedback").innerHTML=`<div class="result">${i===x.c?'<span class="good">Goed gekozen!</span>':'<span class="bad">Deze reactie past minder goed.</span>'}<p>${x.f}</p><strong>Een passende reactie:</strong><p>“${x.o[x.c]}”</p></div>`;document.getElementById("nextPractice").style.display="inline-block";document.getElementById("nextPractice").textContent=pIndex===practices.length-1?"Opnieuw oefenen":"Volgende situatie"}
+function nextPractice(){pIndex=(pIndex+1)%practices.length;renderPractice()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));if(window.speechSynthesis)window.speechSynthesis.cancel();b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+renderMatching();renderFill();showReading();renderPractice();
+const listenSentences=["Gecondoleerd met uw moeder.", "Gecondoleerd met het verlies.", "Ik heb heel goede herinneringen aan uw vader.", "Uw moeder was heel aardig, ze vroeg altijd hoe het met ons ging.", "Ik had een goede band met uw vader.", "Ik vond het fijn om uw vader te verzorgen.", "Ik leef met u mee.", "Ik wens u veel sterkte.", "Hoe gaat het nu met u?", "Is er iets wat ik voor u kan doen?"];
+function listenSentence(i){
+ const status=document.getElementById('speechStatus');
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){status.textContent='Deze browser ondersteunt de luisterfunctie niet.';return;}
+ const synth=window.speechSynthesis; synth.cancel();
+ const u=new SpeechSynthesisUtterance(listenSentences[i]);u.lang='nl-NL';u.rate=0.85;
+ const voices=synth.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='nl-nl')||voices.find(v=>v.lang.toLowerCase().startsWith('nl'));
+ if(voice)u.voice=voice;
+ else if(voices.length){status.textContent='Er is geen Nederlandse stem beschikbaar. Controleer de taalinstellingen van je apparaat.';return;}
+ status.textContent='';u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))status.textContent='De zin kan niet worden afgespeeld. Probeer een andere browser of controleer de spraakinstellingen.';};
+ synth.speak(u);
+}
+document.getElementById('listenSentences').innerHTML=listenSentences.map((s,i)=>`<div class="listenrow"><span>${i+1}. ${s}</span><button class="action" onclick="listenSentence(${i})" aria-label="Luister naar zin ${i+1}">Luisteren</button></div>`).join('');
+</script>
+</body></html>
